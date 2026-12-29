@@ -42,3 +42,8 @@ msbuild.wrn
 /dotnet
 
 [rR]eports/
+
+# Keep the folder for the k6 reports: k6 does not create it
+!DDoS/reports/
+DDoS/reports/*
+!DDoS/reports/.gitkeep

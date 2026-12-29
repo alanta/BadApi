@@ -36,7 +36,7 @@ dotnet run --project BadApi/BadApi.csproj --urls http://localhost:5062
 
 This starts the vulnerable API directly on `http://localhost:5062`.
 
-The project also includes a small load test app under [DDoS](DDoS) and an Aspire host under [AppHost](AppHost), but the plain API is the fastest way to exercise the endpoints manually.
+The project also includes a [k6](https://grafana.com/docs/k6/latest/set-up/install-k6/) load test under [DDoS](DDoS) and an Aspire host under [AppHost](AppHost), but the plain API is the fastest way to exercise the endpoints manually.
 
 ## 2. Using Aspire for richer request insights
 
@@ -62,7 +62,7 @@ Open the repository in VS Code and choose:
 
 - `Dev Containers: Reopen in Container`
 
-The container is configured for the .NET 10 toolchain and exposes the app on the sample port used by the labs.
+The container is configured for the .NET 10 toolchain, includes k6 for the DDoS lab, builds the solution when it is created, and exposes the app on the sample port used by the labs.
 
 ## Working through the labs
 

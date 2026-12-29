@@ -42,7 +42,7 @@ This environment quirk was observed here; the default `dotnet test` path works a
 - `AppHost/` - Aspire host for local orchestration
 - `BadApi/` - vulnerable API and scenario endpoints
 - `BadApi.Tests/` - integration tests for API behavior
-- `DDoS/` - load-testing project
+- `DDoS/` - k6 load test (`ddos.js`); needs k6 on the PATH, which the dev container includes
 - `ServiceDefaults/` - Aspire shared defaults and telemetry configuration
 
 ## Dependency and upgrade workflow

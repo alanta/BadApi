@@ -2,8 +2,7 @@
 // README at: https://github.com/devcontainers/templates/tree/main/src/dotnet
 {
 	"name": "DotNet 10",
-	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/dotnet:10.0-noble",
+	"build": { "dockerfile": "Dockerfile" },
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
@@ -24,10 +23,11 @@
 	//"portsAttributes": {}
     
     // Use 'forwardPorts' to make a list of ports inside the container available locally.
-	"forwardPorts": [5062]
+	// 5062: API, 5665: k6 dashboard, 17047: Aspire dashboard
+	"forwardPorts": [5062, 5665, 17047],
 
-	// Use 'postCreateCommand' to run commands after the container is created.
-	// "postCreateCommand": "dotnet restore",
+	// Build up front: this also downloads the packages and the tooling that Aspire needs
+	"postCreateCommand": "dotnet build BadApi.slnx"
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"

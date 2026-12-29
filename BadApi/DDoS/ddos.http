@@ -9,27 +9,30 @@
 // 3. Send the requests below one after another, ideally in quick succession.
 // 4. Compare the behavior of /ddos/bad, /ddos/better, and /ddos/good.
 // 5. Then open BadApi/DDoS/Endpoints.cs and match the observed behavior to the code.
-// 6. Finally, run the manual load-test app from this repo to simulate a real traffic spike.
+// 6. Finally, run the load test from this repo to simulate a real traffic spike.
 //
 // The important lesson is that a request can look harmless while still consuming
 // server resources in a way that makes the app unresponsive.
 
-### Manual load generator setup
-// The separate DDoS app is not integrated with Aspire yet, so it must be started manually.
-// From the repo root, run one of these examples:
+### Load test setup
+// The load test uses k6. It is included in the dev container; otherwise install it first:
+// https://grafana.com/docs/k6/latest/set-up/install-k6/
 //
-//   dotnet run --project DDoS/DDoS.csproj -- bad
-//   dotnet run --project DDoS/DDoS.csproj -- better
-//   dotnet run --project DDoS/DDoS.csproj -- good
+// With Aspire: start ddos-bad, ddos-better or ddos-good from the dashboard, one at a time.
+// Without Aspire: start the API and run one of these from the repo root:
 //
-// This starts NBomber against the selected API endpoint and sends a high rate of requests to
-// produce the resource exhaustion effect. The scenarion takes 5 minutes to complete.
+//   k6 run -e ENDPOINT=bad --out web-dashboard=export=DDoS/reports/bad.html DDoS/ddos.js
+//   k6 run -e ENDPOINT=better --out web-dashboard=export=DDoS/reports/better.html DDoS/ddos.js
+//   k6 run -e ENDPOINT=good --out web-dashboard=export=DDoS/reports/good.html DDoS/ddos.js
 //
-// Watch the terminal while the load generator runs. You should see the server slow down,
-// queue requests, and eventually become less responsive as the app struggles under load.
+// This starts 20 requests per second against the selected endpoint, no matter how slow the API
+// responds. It takes 5 minutes to complete; add -e DURATION=1m for a shorter run.
 //
-// Once the test completes, you can review the results int the HTML report. Look in the 
-// reports folder. Pay special attention to the Throughput and Latency charts.
+// Watch the live charts at http://localhost:5665 while the test runs. On the bad endpoint the
+// request duration keeps climbing, while the good endpoint keeps answering in 5 seconds.
+//
+// Once the test completes, compare the HTML reports in DDoS/reports. Pay special attention to
+// the request rate and request duration charts.
 
 ### 1. Vulnerable endpoint: blocking thread
 // This endpoint intentionally sleeps for 5 seconds on the server thread.
