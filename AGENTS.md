@@ -49,7 +49,9 @@ This environment quirk was observed here; the default `dotnet test` path works a
 - Use `global.json` as the single SDK source of truth.
 - Use `dotnet outdated BadApi.slnx --pre-release Never` to check direct package drift.
 - Use `dotnet outdated BadApi.slnx --pre-release Never --upgrade` to update direct references.
-- Keep Aspire in sync with the AppHost SDK and package version sharing the same release line.
+- Stay on .NET 10: keep `Microsoft.AspNetCore.*`, `Microsoft.Data.Sqlite` and `Microsoft.Extensions.*` packages on 10.x, even when `dotnet outdated` offers 11.x.
+- Keep `Aspire.Hosting.AppHost`, `Aspire.Hosting.Dotnet` on the same version. The Aspire CLI does not need to be installed: the first build downloads what is needed (about 180 MB).
+- `YamlDotNet` is pinned in the AppHost only for a security advisory; remove the pin once Aspire references 18.1.2 or later.
 - Prefer stable packages only unless a task explicitly requires prerelease testing.
 
 ## Scenario validation guidance
@@ -71,5 +73,5 @@ When editing security behaviors, validate the relevant request files or their eq
 
 ## Notes for future upgrades
 - The canonical solution format is `BadApi.slnx`, not the legacy `.sln` format.
-- AppHost uses Aspire 13.4.6 with the .NET 10 SDK.
+- AppHost uses Aspire 17.0.2 with the .NET 10 SDK. It registers projects by path (`AddDotnetProject`), so it has no `ProjectReference` to them; build the solution, not just the AppHost.
 - This repo is intentionally insecure by design; do not “clean up” vulnerabilities unless explicitly requested.

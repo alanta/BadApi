@@ -1,16 +1,16 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.BadApi>("badapi");
+builder.AddDotnetProject("badapi", "../BadApi/BadApi.csproj");
 
-builder.AddProject<Projects.DDoS>("ddos-bad")
+builder.AddDotnetProject("ddos-bad", "../DDoS/DDoS.csproj")
     .WithArgs(["bad"])
     .WithExplicitStart();
 
-builder.AddProject<Projects.DDoS>("ddos-better")
+builder.AddDotnetProject("ddos-better", "../DDoS/DDoS.csproj")
     .WithArgs(["better"])
     .WithExplicitStart();
 
-builder.AddProject<Projects.DDoS>("ddos-good")
+builder.AddDotnetProject("ddos-good", "../DDoS/DDoS.csproj")
     .WithArgs(["good"])
     .WithExplicitStart();
 

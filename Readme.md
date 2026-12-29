@@ -42,6 +42,8 @@ The project also includes a small load test app under [DDoS](DDoS) and an Aspire
 
 Aspire is the best choice when you want to inspect the running services and the request flow in a richer dashboard.
 
+You don't need to install the Aspire CLI. The first build of the solution downloads what Aspire needs (about 180 MB), which can take several minutes and looks like the build is hanging. Do this before class.
+
 ```sh
 dotnet restore BadApi.slnx
 dotnet build BadApi.slnx
