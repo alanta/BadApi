@@ -45,20 +45,17 @@ public static class Endpoints
     
     public static async Task<IResult> Better([FromBody]LoginRequest model, [FromServices]Database db)
     {
-        // We don't store plaintext passwords in the database, obviously
-        var hashedPassword = Users.HashPassword(model.Password);
-        
         var command = new SqliteCommand(
             // Use parameterized queries to prevent SQL injection
-            "SELECT * FROM users WHERE name = @name and hashedpassword = @pw", 
+            "SELECT * FROM users WHERE name = @name", 
             db.Db);
             
         command.Parameters.AddWithValue("@name", model.Name);
-        command.Parameters.AddWithValue("@pw", hashedPassword);
 
         await using (var reader = command.ExecuteReader())
         {
-            while (reader.Read())
+            // Passwords are salted, so the hash can't be compared in the query
+            while (reader.Read() && Users.VerifyPassword((string)reader["hashedpassword"], model.Password))
             {
                 return Results.Text($"User {reader["name"] as string} logged in.");
             }
@@ -87,14 +84,15 @@ public static class Endpoints
             var command = new SqliteCommand(
                 // Use parameterized queries to prevent SQL injection
                 // Limit the columns and number of records returned to 1 for both performance and security
-                "SELECT 1 FROM users WHERE name = @name and hashedpassword = @pw LIMIT 1", 
+                "SELECT name, hashedpassword FROM users WHERE name = @name LIMIT 1", 
                 db.Db);
             
             command.Parameters.AddWithValue("@name", model.Name);
-            command.Parameters.AddWithValue("@pw", Users.HashPassword(model.Password));
 
             await using var reader = command.ExecuteReader();
-            if (reader.Read()) // expecting only 1 record, so no need to loop
+            // Expecting only 1 record, so no need to loop
+            // Passwords are salted, so the hash can't be compared in the query
+            if (reader.Read() && Users.VerifyPassword((string)reader["hashedpassword"], model.Password))
             {
                 logger.LogInformation("User {Name} logged in.", model.Name);
                 return Results.Text($"User {reader["name"] as string} logged in.");

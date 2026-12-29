@@ -20,3 +20,15 @@ Authorization: Basic {{purchaseUser}} {{purchasePassword}}
 ### Good : role-based access control + data filtering
 GET {{BadApi_HostAddress}}/invoice/v3
 Authorization: Basic {{purchaseUser}} {{purchasePassword}}
+
+### Bad : any purchase user can open an invoice of another user (INV001 belongs to Hiroshi)
+GET {{BadApi_HostAddress}}/invoice/v1/INV001
+Authorization: Basic {{purchaseUser}} {{purchasePassword}}
+
+### Good : an invoice of another user is not found
+GET {{BadApi_HostAddress}}/invoice/v2/INV001
+Authorization: Basic {{purchaseUser}} {{purchasePassword}}
+
+### Good : your own invoice is still available
+GET {{BadApi_HostAddress}}/invoice/v2/INV002
+Authorization: Basic {{purchaseUser}} {{purchasePassword}}

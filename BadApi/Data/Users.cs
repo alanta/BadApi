@@ -122,9 +122,9 @@ public class Users(SqliteConnection db)
         return PasswordHasher.HashPassword(null!, password);
     }
 
-    private static bool VerifyHashedPassword(UserEntity user, string providedPassword)
+    public static bool VerifyPassword(string hashedPassword, string providedPassword)
     {
-        return PasswordHasher.VerifyHashedPassword(null!, user.HashedPassword ?? "", providedPassword) == PasswordVerificationResult.Success;
+        return PasswordHasher.VerifyHashedPassword(null!, hashedPassword, providedPassword) == PasswordVerificationResult.Success;
     }
 
     public async Task<UserDetailsResponse?> Login(string userName, string password)
@@ -132,7 +132,7 @@ public class Users(SqliteConnection db)
         var user = await FindByName(userName);
         if (user != null)
         {
-            if (VerifyHashedPassword(user, password))
+            if (VerifyPassword(user.HashedPassword ?? "", password))
             {
                 return new UserDetailsResponse(user.Id, user.Name, user.Roles);;
             }

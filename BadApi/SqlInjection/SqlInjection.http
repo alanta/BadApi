@@ -26,3 +26,21 @@ Content-Type: application/json
   "name": "' OR 1=1 --",
   "password": "123456"
 }
+
+### SqlInjection : parameterized query, a normal login still works
+POST {{BadApi_HostAddress}}/sqlinjection/better
+Content-Type: application/json
+
+{
+  "name": "alice",
+  "password": "alicepw"
+}
+
+### SqlInjection : parameterized query with validation, a normal login still works
+POST {{BadApi_HostAddress}}/sqlinjection/good
+Content-Type: application/json
+
+{
+  "name": "alice",
+  "password": "alicepw"
+}

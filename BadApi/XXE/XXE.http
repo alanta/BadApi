@@ -1,6 +1,14 @@
 @BadApi_HostAddress = http://localhost:5062
 
-### Bad
+### Setup: create the file to steal
+// The attack reads /tmp/testxxe on the machine where the API runs. Create it first:
+//
+//   echo "secret from the server" > /tmp/testxxe
+//
+// In the dev container, run this in the VS Code terminal. If the API runs directly on Windows,
+// create a file such as C:\temp\testxxe.txt and use file:///C:/temp/testxxe.txt in the requests.
+
+### Bad : returns the content of the file
 
 POST {{BadApi_HostAddress}}/xxe/bad
 Content-Type: application/xml
@@ -19,3 +27,9 @@ Content-Type: application/xml
         <!ENTITY file SYSTEM "file:///tmp/testxxe">
         ]>
 <user>&file;</user>
+
+### Proper deserialization, normal XML still works
+POST {{BadApi_HostAddress}}/xxe/good/
+Content-Type: application/xml
+
+<user>bob</user>

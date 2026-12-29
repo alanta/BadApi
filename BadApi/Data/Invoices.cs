@@ -43,7 +43,7 @@ public class Invoices(SqliteConnection db)
     {
         var command =
             new SqliteCommand(
-                "SELECT invoices.id, users.name, invoice_number, amount_payable, currency, due_date, description, status FROM invoices INNER JOIN users ON users.id=user_id WHERE invoice_number = @invoice_number LIMIT 1",
+                "SELECT invoices.id, users.name, invoice_number, amount_payable, currency, due_date, description, status FROM invoices INNER JOIN users ON users.id=user_id WHERE invoice_number = @invoice_number",
                 db);
         command.Parameters.AddWithValue("invoice_number", invoiceNumber);
 
@@ -52,6 +52,8 @@ public class Invoices(SqliteConnection db)
             command.CommandText += " AND user_id = @userId";
             command.Parameters.AddWithValue("userId", userId);
         }
+
+        command.CommandText += " LIMIT 1";
 
         using var reader = command.ExecuteReader();
         if (!reader.Read())

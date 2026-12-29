@@ -60,7 +60,13 @@ public static class Endpoints
 
         try
         {
-            model = (XmlModel?)serializer.Deserialize(context.Request.Body);
+            using var body = new StreamReader(context.Request.Body, Encoding.UTF8);
+            var xml = await body.ReadToEndAsync();
+
+            // Reject any document with a DTD, so entities can't be used to read files
+            var settings = new XmlReaderSettings { DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null };
+            using var reader = XmlReader.Create(new StringReader(xml), settings);
+            model = (XmlModel?)serializer.Deserialize(reader);
         }
         catch (Exception)
         {
@@ -72,6 +78,6 @@ public static class Endpoints
             return Results.BadRequest("No XML data was provided.");
         }
 
-        return Results.Text(model.User);
+        return Results.Text("The user is: " + model.User);
     }
 }
