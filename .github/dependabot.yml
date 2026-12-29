@@ -1,0 +1,27 @@
+# Keeps the training material up to date without leaving .NET 10.
+# The CI workflow runs the exercise tests on every update.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      aspire: # These packages must share one version
+        patterns: ["Aspire.*"]
+      dependencies:
+        patterns: ["*"]
+        exclude-patterns: ["Aspire.*"]
+    ignore:
+      # The major version of these packages follows .NET. Remove when moving to a new .NET version.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Data.Sqlite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

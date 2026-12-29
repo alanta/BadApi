@@ -52,6 +52,8 @@ This environment quirk was observed here; the default `dotnet test` path works a
 - Stay on .NET 10: keep `Microsoft.AspNetCore.*`, `Microsoft.Data.Sqlite` and `Microsoft.Extensions.*` packages on 10.x, even when `dotnet outdated` offers 11.x.
 - Keep `Aspire.Hosting.AppHost`, `Aspire.Hosting.Dotnet` on the same version. The Aspire CLI does not need to be installed: the first build downloads what is needed (about 180 MB).
 - `YamlDotNet` is pinned in the AppHost only for a security advisory; remove the pin once Aspire references 18.1.2 or later.
+- `BadApi.Tests/When_running_the_exercises.cs` checks that the bad endpoints are still vulnerable and the good ones are not. If one fails after an upgrade, the upgrade broke an exercise: do not change the test to match.
+- Dependabot (`.github/dependabot.yml`) proposes updates monthly and CI runs these tests on each pull request.
 - Prefer stable packages only unless a task explicitly requires prerelease testing.
 
 ## Scenario validation guidance
